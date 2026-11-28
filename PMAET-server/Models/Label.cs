@@ -3,12 +3,23 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace PMAET_server.Models
 {
-    public class Label
+    public class lable
     {
-        [Key] 
+        [Key]
         public int Id { get; set; }
         [Required]
-        public string Name { get; set; } = string.Empty;
-        public List<InventoryItem> InventoryItems { get; set; } = new();
+        public string Name { get; set; }
+        [Required]
+        
+        
+        public int HouseholdId { get; set; }
+        [ForeignKey(nameof(HouseholdId))]
+        public Household Household { get; set; }
+
+        public DateTime CreatedAtUtc { get; set; }
+        
+        public int CreatedByUserId { get; set; }
+        [ForeignKey(nameof(CreatedByUserId))]
+        public User User { get; set; }
     }
 }

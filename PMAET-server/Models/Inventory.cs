@@ -1,16 +1,19 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace PMAET_server.Models
 {
     public class Inventory
     {
-        [Key] // This tells EF Core: "This is the Primary Key"
+        [Key]
         public int Id { get; set; }
+        [Required]
+        public string Name { get; set; }
+        [Required]
+        
+        public int HouseholdId { get; set; }
+        [ForeignKey(nameof(HouseholdId))]
+        public Household Household { get; set; }
 
-        public string Name { get; set; } = string.Empty;
-        public string Description { get; set; } = string.Empty;
-        public int UserId { get; set; }
-        public bool IsActive { get; set; } = true;
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 }
